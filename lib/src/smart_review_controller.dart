@@ -74,7 +74,7 @@ class SmartReviewController extends ChangeNotifier {
   final _blockers = <String>{};
   ReviewDecision? _lastDecision;
   Future<ReviewDecision>? _asking;
-  Future<void> _saving = Future.value();
+  Future<void>? _saving;
   Future<void>? _initializing;
 
   /// The rules in use. Setting them, for example from remote config, takes
@@ -279,6 +279,7 @@ class SmartReviewController extends ChangeNotifier {
   /// session. Blockers stay. Meant for debugging.
   Future<void> reset() async {
     await _saving;
+    _saving = null;
     await storage.clear();
     _lastDecision = null;
     _state = ReviewState.fresh(_now());
@@ -288,7 +289,10 @@ class SmartReviewController extends ChangeNotifier {
   Future<void> _update(ReviewState next) {
     _state = next;
     notifyListeners();
-    final saved = _saving.then((_) => storage.save(next));
+    final previous = _saving;
+    final saved = previous == null
+        ? storage.save(next)
+        : previous.then((_) => storage.save(next));
     // One failed save must not stop the ones after it.
     _saving = saved.catchError((Object _) {});
     return saved;
