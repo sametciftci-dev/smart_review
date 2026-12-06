@@ -272,10 +272,10 @@ class _GateRow extends StatelessWidget {
         children: [
           _Dot(color: color),
           const SizedBox(width: 8),
-          SizedBox(width: 108, child: Text(gateLabel(gate.gate))),
+          SizedBox(width: 104, child: Text(gateLabel(gate.gate))),
           Expanded(
             child: Text(
-              gate.passed ? gate.detail : '${gate.detail} · waiting',
+              gate.detail,
               style: const TextStyle(fontSize: 12, color: _muted),
               overflow: TextOverflow.ellipsis,
             ),

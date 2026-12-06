@@ -23,7 +23,7 @@ class GateStatus {
   /// Whether the gate is open.
   final bool passed;
 
-  /// A short, human-readable description, such as "3 of 5 sessions".
+  /// A short, human-readable description, such as "3 of 5".
   final String detail;
 
   /// For a closed gate that opens with time, how long until it opens.
@@ -103,20 +103,20 @@ class ReviewEvaluation {
           gate: NotYetReason.blocked,
           passed: blockers.isEmpty,
           detail: blockers.isEmpty
-              ? 'no screen is blocking'
-              : 'blocked by ${(blockers.toList()..sort()).join(', ')}',
+              ? 'nothing blocking'
+              : (blockers.toList()..sort()).join(', '),
         ),
         timeGate(
           NotYetReason.appLaunch,
           sessionStartedAt?.toUtc().add(rules.launchGracePeriod),
-          '${_describe(rules.launchGracePeriod)} after the app opens',
+          '${_describe(rules.launchGracePeriod)} after opening',
         ),
         timeGate(
           NotYetReason.cooldownAfterNegative,
           lastNegative?.add(rules.negativeCooldown),
           lastNegative == null
-              ? 'no negative event'
-              : '${_describe(rules.negativeCooldown)} after a negative event',
+              ? 'no negative events'
+              : '${_describe(rules.negativeCooldown)} of quiet',
         ),
         timeGate(
           NotYetReason.tooSoonAfterInstall,
@@ -126,35 +126,32 @@ class ReviewEvaluation {
         GateStatus(
           gate: NotYetReason.notEnoughSessions,
           passed: state.sessionCount >= rules.minSessions,
-          detail: '${state.sessionCount} of ${rules.minSessions} sessions',
+          detail: '${state.sessionCount} of ${rules.minSessions}',
         ),
         GateStatus(
           gate: NotYetReason.alreadyAskedThisVersion,
           passed: inVersion < rules.maxRequestsPerVersion,
-          detail:
-              '$inVersion of ${rules.maxRequestsPerVersion} in version '
-              '$appVersion',
+          detail: '$inVersion of ${rules.maxRequestsPerVersion} in $appVersion',
         ),
         timeGate(
           NotYetReason.minIntervalNotPassed,
           lastRequest?.at.add(rules.minTimeBetweenRequests),
           lastRequest == null
               ? 'never asked'
-              : '${_describe(rules.minTimeBetweenRequests)} between requests',
+              : '${_describe(rules.minTimeBetweenRequests)} apart',
         ),
         inYear.length < rules.maxRequestsPerYear
             ? GateStatus(
                 gate: NotYetReason.yearlyLimitReached,
                 passed: true,
                 detail:
-                    '${inYear.length} of ${rules.maxRequestsPerYear} in 365 '
-                    'days',
+                    '${inYear.length} of ${rules.maxRequestsPerYear} a year',
               )
             : timeGate(
                 NotYetReason.yearlyLimitReached,
                 // A slot frees up when enough old requests leave the window.
                 inYear[inYear.length - rules.maxRequestsPerYear].at.add(_year),
-                '${inYear.length} of ${rules.maxRequestsPerYear} in 365 days',
+                '${inYear.length} of ${rules.maxRequestsPerYear} a year',
               ),
         GateStatus(
           gate: NotYetReason.notEnoughScore,
@@ -162,8 +159,7 @@ class ReviewEvaluation {
           // reached the threshold is not lost to a few seconds of decay.
           passed: (score * 100).round() / 100 >= rules.scoreThreshold,
           detail:
-              'score ${score.toStringAsFixed(2)} of '
-              '${_number(rules.scoreThreshold)}',
+              '${score.toStringAsFixed(2)} of ${_number(rules.scoreThreshold)}',
         ),
       ],
     );

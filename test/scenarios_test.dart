@@ -63,7 +63,7 @@ void main() {
       expect(await h.ask(), NotYetReason.notEnoughSessions);
       expect(
         h.controller.evaluate()[NotYetReason.notEnoughSessions].detail,
-        '3 of 5 sessions',
+        '3 of 5',
       );
       await h.relaunch();
       await h.relaunch();
@@ -209,7 +209,7 @@ void main() {
 
       final first = h.controller.state.requests.first.at;
       final gate = h.controller.evaluate()[NotYetReason.yearlyLimitReached];
-      expect(gate.detail, '3 of 3 in 365 days');
+      expect(gate.detail, '3 of 3 a year');
       expect(
         gate.remaining,
         first.add(const Duration(days: 365)).difference(h.clock.now()),
@@ -230,7 +230,7 @@ void main() {
       expect(await h.ask(), NotYetReason.blocked);
       expect(
         h.controller.evaluate()[NotYetReason.blocked].detail,
-        'blocked by checkout, video_call',
+        'checkout, video_call',
       );
       h.controller.unblock('checkout');
       expect(await h.ask(), NotYetReason.blocked);

@@ -197,10 +197,7 @@ void main() {
       ]);
       expect(e.reason, NotYetReason.appLaunch);
       expect(e.canAsk, isFalse);
-      expect(
-        e[NotYetReason.appLaunch].detail,
-        '30 seconds after the app opens',
-      );
+      expect(e[NotYetReason.appLaunch].detail, '30 seconds after opening');
       expect(
         e[NotYetReason.tooSoonAfterInstall].remaining,
         const Duration(days: 5),
@@ -209,14 +206,14 @@ void main() {
         e[NotYetReason.tooSoonAfterInstall].detail,
         '7 days after install',
       );
-      expect(e[NotYetReason.cooldownAfterNegative].detail, 'no negative event');
-      expect(e[NotYetReason.minIntervalNotPassed].detail, 'never asked');
       expect(
-        e[NotYetReason.alreadyAskedThisVersion].detail,
-        '0 of 1 in version 1.0.0',
+        e[NotYetReason.cooldownAfterNegative].detail,
+        'no negative events',
       );
-      expect(e[NotYetReason.yearlyLimitReached].detail, '0 of 3 in 365 days');
-      expect(e[NotYetReason.notEnoughScore].detail, 'score 0.00 of 5');
+      expect(e[NotYetReason.minIntervalNotPassed].detail, 'never asked');
+      expect(e[NotYetReason.alreadyAskedThisVersion].detail, '0 of 1 in 1.0.0');
+      expect(e[NotYetReason.yearlyLimitReached].detail, '0 of 3 a year');
+      expect(e[NotYetReason.notEnoughScore].detail, '0.00 of 5');
       expect(e.toString(), contains('waiting: appLaunch'));
       expect(e[NotYetReason.blocked].toString(), contains('blocked: passed'));
       expect(e[NotYetReason.blocked], e.gates.first);
@@ -243,13 +240,10 @@ void main() {
       );
       expect(
         e[NotYetReason.cooldownAfterNegative].detail,
-        '90 minutes after a negative event',
+        '90 minutes of quiet',
       );
-      expect(e[NotYetReason.appLaunch].detail, '2 minutes after the app opens');
-      expect(
-        e[NotYetReason.minIntervalNotPassed].detail,
-        '1 hour between requests',
-      );
+      expect(e[NotYetReason.appLaunch].detail, '2 minutes after opening');
+      expect(e[NotYetReason.minIntervalNotPassed].detail, '1 hour apart');
       final ready = ReviewEvaluation.of(
         state: ReviewState(installedAt: now, sessionCount: 9, score: 5),
         rules: ReviewRules(
