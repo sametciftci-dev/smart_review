@@ -1,0 +1,10 @@
+%%{init: {"theme": "base", "markdownAutoWrap": false, "themeVariables": {"fontSize": "20px", "fontFamily": "Arial", "primaryColor": "#EEF2FD", "primaryBorderColor": "#3B6FE0", "primaryTextColor": "#1E2028", "lineColor": "#555B6E", "edgeLabelBackground": "#FFFFFF"}, "flowchart": {"htmlLabels": true, "wrappingWidth": 600, "padding": 18, "nodeSpacing": 50, "rankSpacing": 55}}}%%
+%% Source of doc/how_it_decides.png. Render with:
+%% npx @mermaid-js/mermaid-cli -i doc/how_it_decides.mmd -o doc/how_it_decides.png -b white -s 2.5
+flowchart TD
+  P["<b>positive</b>('lesson_completed')<br/>adds its weight"] --> S
+  N["<b>negative</b>('payment_failed')<br/>score = 0, starts a cooldown"] --> S
+  S["<b>Score</b><br/>weights fade with a half-life"] --> G
+  G["<b>Gates</b><br/>not blocked · launch grace · cooldown<br/>install age · sessions<br/>per version · interval · yearly limit"]
+  G -->|all pass| R["in_app_review <b>requestReview()</b><br/>→ ReviewRequested"]
+  G -->|any fails| W["<b>ReviewNotYet</b>(reason)"]

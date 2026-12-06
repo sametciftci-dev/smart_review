@@ -1,6 +1,6 @@
 name: smart_review
 description: Ask for an in-app store review at the right moment. Event based scoring, cooldowns after bad experiences and platform quota limits, on top of in_app_review.
-version: 0.1.0
+version: 0.1.1
 repository: https://github.com/sametciftci-dev/smart_review
 issue_tracker: https://github.com/sametciftci-dev/smart_review/issues
 topics:

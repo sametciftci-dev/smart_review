@@ -3,7 +3,7 @@
 [![pub package](https://img.shields.io/pub/v/smart_review.svg)](https://pub.dev/packages/smart_review)
 [![CI](https://github.com/sametciftci-dev/smart_review/actions/workflows/ci.yml/badge.svg)](https://github.com/sametciftci-dev/smart_review/actions/workflows/ci.yml)
 ![coverage](https://raw.githubusercontent.com/sametciftci-dev/smart_review/badges/coverage.svg)
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
+[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/sametciftci-dev/smart_review/blob/main/LICENSE)
 
 Asking for a store review at the wrong moment earns low ratings, and iOS
 shows the prompt at most three times a year, so every chance counts.
@@ -12,16 +12,7 @@ one, and keeps you inside the platform limits.
 
 ## How it decides
 
-```mermaid
-flowchart LR
-  P["positive('lesson_completed')"] --> S
-  N["negative('payment_failed')"] -->|"score = 0, start cooldown"| S
-  S["Score<br/>weights fade with a half-life"] --> G
-  G{"Gates<br/>not blocked · launch grace<br/>cooldown · install age · sessions<br/>per version · interval · yearly"}
-  G -->|all pass| R["in_app_review<br/>requestReview()"]
-  G -->|any fails| W["ReviewNotYet(reason)"]
-  R --> D["ReviewRequested"]
-```
+<img src="https://raw.githubusercontent.com/sametciftci-dev/smart_review/main/doc/how_it_decides.png" width="640" alt="Flow: positive and negative events update the score; the score and the gates decide; if all gates pass, in_app_review requestReview() is called and the result is ReviewRequested; otherwise ReviewNotYet with a reason.">
 
 Each success moment adds its weight to a score. The score fades: with the
 default 7-day half-life, a lesson finished a week ago counts half. A bad
@@ -131,7 +122,7 @@ renders nothing outside debug mode (`kDebugMode`), so it can stay in your
 widget tree. It is built from plain widgets, so it works in Material and
 Cupertino apps alike.
 
-The [example app](example/lib/main.dart) is a small lesson app with
+The [example app](https://github.com/sametciftci-dev/smart_review/blob/main/example/lib/main.dart) is a small lesson app with
 "Finish lesson", "Error" and "Checkout" buttons. It runs on a `FakeClock`
 with "+1 hour", "+1 day" and "New session" buttons, so you can watch each
 gate open in seconds instead of days.
@@ -224,4 +215,4 @@ platform setup is needed.
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT. See [LICENSE](https://github.com/sametciftci-dev/smart_review/blob/main/LICENSE).

@@ -1,3 +1,7 @@
+## 0.1.1
+
+- README: diagram rendered as image for pub.dev.
+
 ## 0.1.0
 
 - First release.
