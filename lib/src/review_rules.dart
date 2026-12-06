@@ -187,7 +187,9 @@ class ReviewRules {
   final Map<String, double> eventWeights;
 
   /// Score needed before a request. The score is the sum of positive event
-  /// weights, each fading with [scoreHalfLife].
+  /// weights, each fading with [scoreHalfLife]. It is compared rounded to
+  /// two decimals, so five events of weight 1 reach a threshold of 5 and
+  /// keep it for a while (about half an hour with a 7-day half-life).
   final double scoreThreshold;
 
   /// Time after which a positive event counts half as much. [Duration.zero]

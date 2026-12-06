@@ -158,7 +158,9 @@ class ReviewEvaluation {
               ),
         GateStatus(
           gate: NotYetReason.notEnoughScore,
-          passed: score >= rules.scoreThreshold,
+          // Compared at two decimals, as shown, so a score that just
+          // reached the threshold is not lost to a few seconds of decay.
+          passed: (score * 100).round() / 100 >= rules.scoreThreshold,
           detail:
               'score ${score.toStringAsFixed(2)} of '
               '${_number(rules.scoreThreshold)}',
