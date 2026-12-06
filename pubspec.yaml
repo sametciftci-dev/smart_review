@@ -1,0 +1,26 @@
+name: smart_review
+description: Ask for an in-app store review at the right moment. Event based scoring, cooldowns after bad experiences and platform quota limits, on top of in_app_review.
+version: 0.1.0
+repository: https://github.com/sametciftci-dev/smart_review
+issue_tracker: https://github.com/sametciftci-dev/smart_review/issues
+topics:
+  - review
+  - rating
+  - in-app-review
+  - app-store
+
+environment:
+  sdk: ^3.8.0
+  flutter: ">=3.32.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  in_app_review: ^2.0.10
+  package_info_plus: ">=8.0.0 <11.0.0"
+  shared_preferences: ^2.3.0
+
+dev_dependencies:
+  flutter_lints: ^6.0.0
+  flutter_test:
+    sdk: flutter
